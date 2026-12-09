@@ -51,8 +51,8 @@ h3{font-size:1.125rem;font-weight:500;line-height:1.35}
 /* шапка */
 header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
 .logo img{height:30px;width:auto}
-.logo .on-dark{display:none}
-@media (prefers-color-scheme:dark){.logo .on-dark{display:block}.logo .on-light{display:none}}
+.on-dark{display:none}
+@media (prefers-color-scheme:dark){.on-dark{display:block}.on-light{display:none}}
 .beta{color:var(--muted);font-size:.9375rem}
 
 /* кнопки */
@@ -142,16 +142,16 @@ footer img{height:22px;width:auto}
       </div>
       <div class="cta">
         <div class="actions">
-          <a class="btn btn-main" id="dl" href="https://github.com/Alexashin/samplit-dist/releases">
+          <a class="btn btn-main" id="dl" href="https://github.com/Alexashin/samplit-dist/releases/download/v0.4.3/Samplit-Drummer-Setup-0.4.3.exe">
             <span>Скачать установщик</span>
-            <small id="dl-meta">Windows 10 и 11, 64 бит</small>
+            <small>Версия 0.4.3 · 9,5 МБ · Windows 10 и 11</small>
           </a>
           <a class="btn btn-alt" href="assets/samplit-install.pdf">
             <span>Инструкция</span>
             <small>PDF</small>
           </a>
         </div>
-        <p class="hint" id="dl-hint">Установщик свободно распространяется, но для работы нужен личный код. Его вам передаёт тот, кто пригласил вас в бету.</p>
+        <p class="hint">Установщик свободно распространяется, но для работы нужен личный код. Его вам передаёт тот, кто пригласил вас в бету.</p>
       </div>
       <div class="shot rise">
         <img src="assets/window-kit.png" width="1120" height="640" alt="Окно Samplit Drummer: установка из барабанов и тарелок, справа параметры выбранного места, внизу клавиатура">
@@ -233,6 +233,7 @@ footer img{height:22px;width:auto}
 <footer>
   <div class="wrap">
     <img class="on-light" src="assets/mark-color.svg" alt="Samplit" width="22" height="22">
+    <img class="on-dark" src="assets/mark-on-dark.svg" alt="Samplit" width="22" height="22">
     <span>Samplit Drummer. Закрытая бета, возможны ошибки.</span>
   </div>
 </footer>
@@ -246,23 +247,6 @@ footer img{height:22px;width:auto}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
   } else els.forEach(function(el){el.classList.add('in')});
-
-  // Последний обычный (не pre-release) релиз
-  var a=document.getElementById('dl'), meta=document.getElementById('dl-meta'), hint=document.getElementById('dl-hint');
-  fetch('https://api.github.com/repos/Alexashin/samplit-dist/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
-    .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(rel){
-      var f=(rel.assets||[]).filter(function(x){return /^Samplit-Drummer-Setup-.+\.exe$/.test(x.name)})[0];
-      if(!f)throw 0;
-      var mb=(f.size/1048576).toFixed(1).replace('.',',');
-      var dt=new Date(rel.published_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
-      a.href=f.browser_download_url;
-      meta.textContent='Версия '+rel.tag_name.replace(/^v/,'')+' · '+mb+' МБ · '+dt;
-    })
-    .catch(function(){
-      meta.textContent='Откроется список версий';
-      hint.textContent='Свежая версия для тестеров пока не опубликована. Если вам уже прислали код, скачайте последнюю версию из списка. Для работы нужен личный код.';
-    });
 })();
 </script>
 </body>
