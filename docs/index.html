@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samplit Drummer: закрытая бета</title>
+<meta name="description" content="Samplit Drummer: барабанная установка Studio600 как VST3-плагин для Windows. Закрытая бета: установщик и инструкция.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#314bff">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/geologica-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geologica;font-weight:400;font-display:swap;src:url(assets/geologica-cyrillic-400.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-weight:400;font-display:swap;src:url(assets/geologica-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Geologica;font-weight:500;font-display:swap;src:url(assets/geologica-cyrillic-500.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-weight:500;font-display:swap;src:url(assets/geologica-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Geologica;font-weight:800;font-display:swap;src:url(assets/geologica-cyrillic-800.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-weight:800;font-display:swap;src:url(assets/geologica-latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Токены бренда: brand/tokens.css */
+:root{
+  --bg:#eef0f4; --surface:#e3e6ec; --text:#0e141f; --muted:#4a505c;
+  --accent:#314bff; --accent-hover:#2537dd; --on-accent:#ffffff; --focus:#314bff;
+  --screen:#0b0e15;
+  --pad-x:clamp(20px,4vw,56px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0e15; --surface:#131720; --text:#eef0f4; --muted:#a6abb5;
+    --accent:#7ca1ff; --accent-hover:#aac5ff; --on-accent:#0e141f; --focus:#7ca1ff;
+    --screen:#131720;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{padding-inline:var(--pad-x);max-width:1440px;margin-inline:auto}
+section{padding-block:clamp(72px,10vw,160px)}
+
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:clamp(2.1rem,5.4vw,5.5rem)}
+h2{font-size:clamp(1.9rem,3.6vw,3.25rem);max-width:18ch}
+h3{font-size:1.125rem;font-weight:500;line-height:1.35}
+.lead{font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.5;max-width:34ch}
+
+/* шапка */
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+.logo img{height:30px;width:auto}
+.logo .on-dark{display:none}
+@media (prefers-color-scheme:dark){.logo .on-dark{display:block}.logo .on-light{display:none}}
+.beta{color:var(--muted);font-size:.9375rem}
+
+/* кнопки */
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 28px;border-radius:12px;text-decoration:none;font-weight:500;font-size:1.0625rem;line-height:1.25;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--accent);color:var(--on-accent)}
+.btn-main:hover{background:var(--accent-hover)}
+.btn-alt{background:var(--surface);color:var(--text)}
+.btn-alt:hover{background:color-mix(in srgb,var(--surface) 82%,var(--text))}
+.btn small{font-size:.8125rem;font-weight:400;opacity:.8}
+
+/* первый экран */
+.hero{padding-top:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(32px,4vw,56px) clamp(32px,5vw,80px);align-items:end}
+.hero .shot{grid-column:1/-1}
+.hero h1{margin-bottom:24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hint{margin-top:16px;color:var(--muted);font-size:.9375rem;max-width:44ch}
+.shot{border-radius:16px;overflow:hidden;background:var(--screen)}
+.shot img{width:100%}
+
+/* что внутри */
+.inside .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.inside h2{margin-bottom:clamp(28px,4vw,48px)}
+.facts{list-style:none;padding:0;display:grid;gap:28px}
+.facts p{color:var(--muted);margin-top:4px}
+
+/* установка */
+.install{background:var(--surface)}
+.install .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
+.steps{padding:0;display:grid;gap:30px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.4rem 1fr;align-items:baseline}
+.steps li::before{content:counter(s);font-weight:800;font-size:2.4rem;line-height:1;letter-spacing:-.04em;color:var(--accent)}
+.steps p{color:var(--muted);margin-top:4px}
+.steps b{font-weight:500;color:var(--text)}
+
+/* требования и данные */
+.facts2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
+.facts2 h2{font-size:clamp(1.6rem,2.6vw,2.25rem);margin-bottom:24px}
+.facts2 ul{padding:0;list-style:none;display:grid;gap:12px}
+.facts2 p+p{margin-top:12px}
+.muted{color:var(--muted)}
+
+/* помощь */
+.help{background:var(--accent);color:var(--on-accent)}
+.help .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:end}
+.help a.mail{font-weight:800;letter-spacing:-.03em;font-size:clamp(1.5rem,3.4vw,3rem);line-height:1.1;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.15em;overflow-wrap:anywhere}
+.help p{margin-top:20px;max-width:46ch}
+
+footer{padding-block:48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.9375rem}
+footer img{height:22px;width:auto}
+
+/* появление блоков (без JS всё видно) */
+.js .rise{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rise{opacity:1;transform:none;transition:none}
+}
+
+@media (max-width:900px){
+  .hero .wrap,.inside .wrap,.install .wrap,.facts2 .wrap,.help .wrap{grid-template-columns:1fr}
+  .inside .shot{order:2}
+  h2{max-width:none}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Samplit">
+      <img class="on-light" src="assets/lockup-h-color.svg" alt="Samplit" width="138" height="30">
+      <img class="on-dark" src="assets/lockup-h-on-dark.svg" alt="" width="138" height="30">
+    </a>
+    <span class="beta">Закрытая бета</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Барабаны Studio600 в DAW</h1>
+        <p class="lead">Samplit Drummer: мультимикрофонная барабанная установка в виде VST3-плагина для Windows.</p>
+      </div>
+      <div class="cta">
+        <div class="actions">
+          <a class="btn btn-main" id="dl" href="https://github.com/Alexashin/samplit-dist/releases">
+            <span>Скачать установщик</span>
+            <small id="dl-meta">Windows 10 и 11, 64 бит</small>
+          </a>
+          <a class="btn btn-alt" href="assets/samplit-install.pdf">
+            <span>Инструкция</span>
+            <small>PDF</small>
+          </a>
+        </div>
+        <p class="hint" id="dl-hint">Установщик свободно распространяется, но для работы нужен личный код. Его вам передаёт тот, кто пригласил вас в бету.</p>
+      </div>
+      <div class="shot rise">
+        <img src="assets/window-kit.png" width="1120" height="640" alt="Окно Samplit Drummer: установка из барабанов и тарелок, справа параметры выбранного места, внизу клавиатура">
+      </div>
+    </div>
+  </section>
+
+  <section class="inside">
+    <div class="wrap">
+      <div class="shot rise">
+        <img src="assets/window-mixer.png" width="1120" height="640" alt="Вкладка «Микшер»: канал на каждый микрофон с панорамой, фейдером, кнопками M и S" loading="lazy">
+      </div>
+      <div>
+        <h2 class="rise">Каждый микрофон на своей дорожке</h2>
+        <ul class="facts">
+          <li class="rise">
+            <h3>Один удар, все микрофоны</h3>
+            <p>Удар играет синхронно со всех микрофонов установки. Громкость и панорама каждого настраиваются в микшере.</p>
+          </li>
+          <li class="rise">
+            <h3>Мульти-аут для DAW</h3>
+            <p>Режим «Стерео» отдаёт всё в Main. В режиме «Мульти-аут» плагин выводит 12 моно и 2 стерео дорожки для раздельной обработки.</p>
+          </li>
+          <li class="rise">
+            <h3>Звук без сокращений</h3>
+            <p>Хвосты сэмплов не обрезаются, 24 бита сохраняются. Установка собирается из 12 мест: бочка, малый, хет, томы, тарелки.</p>
+          </li>
+          <li class="rise">
+            <h3>Работает офлайн</h3>
+            <p>Интернет нужен для активации кода и скачивания звуков. Дальше инструмент играет без сети.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <h2 class="rise">Установка за четыре шага</h2>
+      <ol class="steps">
+        <li class="rise"><div><h3>Закройте DAW и запустите установщик</h3><p>Windows может предупредить о неизвестном издателе. Нажмите «Подробнее», затем «Выполнить в любом случае».</p></div></li>
+        <li class="rise"><div><h3>Введите свой код</h3><p>Код вам выдали лично. В окне Samplit Installer введите его руками, как он есть.</p></div></li>
+        <li class="rise"><div><h3>Выберите папку для звуков</h3><p>Нужно около 15 ГБ, лучше на SSD. Нажмите «Установить»: звуки скачаются сами, при обрыве связи загрузка продолжится.</p></div></li>
+        <li class="rise"><div><h3>Откройте DAW и добавьте Samplit Drummer</h3><p>Инструмент появится среди VST3. Подробности про Cubase, мульти-аут и клавиши в инструкции.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="facts2">
+    <div class="wrap">
+      <div class="rise">
+        <h2>Что нужно</h2>
+        <ul>
+          <li>Windows 10 (версия 1607 или новее) или Windows 11, 64 бит.</li>
+          <li>Около 15 ГБ свободного места под звуки.</li>
+          <li>Права администратора не нужны.</li>
+          <li>VST3-хост, например Cubase, Reaper. Есть и отдельное приложение.</li>
+        </ul>
+      </div>
+      <div class="rise">
+        <h2>Код и данные</h2>
+        <p>Код привязывается к первому компьютеру, на котором вы его ввели, и действует ограниченное время. Не передавайте его другим.</p>
+        <p class="muted">На сервер лицензий уходят отпечаток и имя компьютера и список установленных пакетов звуков. Этот сайт ничего о вас не собирает: ни аналитики, ни cookie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="help" id="help">
+    <div class="wrap">
+      <h2 class="rise">Если что-то не так</h2>
+      <div class="rise">
+        <a class="mail" href="mailto:aleksashin.ar@gmail.com?subject=Samplit%20Drummer%3A%20%D0%B1%D0%B5%D1%82%D0%B0">aleksashin.ar@gmail.com</a>
+        <p>Напишите, что делали и что увидели, приложите снимок экрана и укажите версии Windows и DAW. Так я быстрее найду причину.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="on-light" src="assets/mark-color.svg" alt="Samplit" width="22" height="22">
+    <span>Samplit Drummer. Закрытая бета, возможны ошибки.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  // Появление блоков при прокрутке
+  var els=[].slice.call(document.querySelectorAll('.rise'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  // Последний обычный (не pre-release) релиз
+  var a=document.getElementById('dl'), meta=document.getElementById('dl-meta'), hint=document.getElementById('dl-hint');
+  fetch('https://api.github.com/repos/Alexashin/samplit-dist/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(rel){
+      var f=(rel.assets||[]).filter(function(x){return /^Samplit-Drummer-Setup-.+\.exe$/.test(x.name)})[0];
+      if(!f)throw 0;
+      var mb=(f.size/1048576).toFixed(1).replace('.',',');
+      var dt=new Date(rel.published_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+      a.href=f.browser_download_url;
+      meta.textContent='Версия '+rel.tag_name.replace(/^v/,'')+' · '+mb+' МБ · '+dt;
+    })
+    .catch(function(){
+      meta.textContent='Откроется список версий';
+      hint.textContent='Свежая версия для тестеров пока не опубликована. Если вам уже прислали код, скачайте последнюю версию из списка. Для работы нужен личный код.';
+    });
+})();
+</script>
+</body>
+</html>
